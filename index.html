@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MP3 Lyrics</title>
+  <meta name="description" content="Edit and Sync Lyrics for MP3 Files">
+</head>
+
+<body class="font-quicksand dark:bg-main-dark-600 text-light-text dark:text-dark-text">
+  <script>
+    (() => {
+      const theme = localStorage.getItem("mp3-lyrics-theme") || "light";
+      if (theme && theme === "dark")
+        document.body.classList.add("dark");
+      else
+        document.body.classList.remove("dark");
+    })();
+  </script>
+  <div id="root"></div>
+  <div id="modal"></div>
+  <script type="module" src="/src/main.tsx"></script>
+</body>
+
+</html>

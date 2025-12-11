@@ -1,0 +1,164 @@
+{
+    "genres": [
+        {
+            "value": "Blues",
+            "selected": false
+        },
+        {
+            "value": "Bluegrass",
+            "selected": false
+        },
+        {
+            "value": "Classical",
+            "selected": false
+        },
+        {
+            "value": "Country",
+            "selected": false
+        },
+        {
+            "value": "Dance",
+            "selected": false
+        },
+        {
+            "value": "Disco",
+            "selected": false
+        },
+        {
+            "value": "Drill",
+            "selected": false
+        },
+        {
+            "value": "Dubstep",
+            "selected": false
+        },
+        {
+            "value": "EDM",
+            "selected": false
+        },
+        {
+            "value": "Electro",
+            "selected": false
+        },
+        {
+            "value": "Folk",
+            "selected": false
+        },
+        {
+            "value": "Funk",
+            "selected": false
+        },
+        {
+            "value": "Gospel",
+            "selected": false
+        },
+        {
+            "value": "Grime",
+            "selected": false
+        },
+        {
+            "value": "Hard Rock",
+            "selected": false
+        },
+        {
+            "value": "Heavy Metal",
+            "selected": false
+        },
+        {
+            "value": "Hip Hop",
+            "selected": false
+        },
+        {
+            "value": "House",
+            "selected": false
+        },
+        {
+            "value": "Indie",
+            "selected": false
+        },
+        {
+            "value": "Indie Pop",
+            "selected": false
+        },
+        {
+            "value": "Indie Rock",
+            "selected": false
+        },
+        {
+            "value": "Jazz",
+            "selected": false
+        },
+        {
+            "value": "K-Pop",
+            "selected": false
+        },
+        {
+            "value": "Latin",
+            "selected": false
+        },
+        {
+            "value": "Latino Trap",
+            "selected": false
+        },
+        {
+            "value": "Lo-fi",
+            "selected": false
+        },
+        {
+            "value": "Metalcore",
+            "selected": false
+        },
+        {
+            "value": "Pop",
+            "selected": false
+        },
+        {
+            "value": "Pop Punk",
+            "selected": false
+        },
+        {
+            "value": "Punk",
+            "selected": false
+        },
+        {
+            "value": "R&B",
+            "selected": false
+        },
+        {
+            "value": "Rap",
+            "selected": false
+        },
+        {
+            "value": "Reggae",
+            "selected": false
+        },
+        {
+            "value": "Reggaeton",
+            "selected": false
+        },
+        {
+            "value": "Rock",
+            "selected": false
+        },
+        {
+            "value": "Salsa",
+            "selected": false
+        },
+        {
+            "value": "Soul",
+            "selected": false
+        },
+        {
+            "value": "Techno",
+            "selected": false
+        },
+        {
+            "value": "Trance",
+            "selected": false
+        },
+        {
+            "value": "Trap",
+            "selected": false
+        }
+    ]
+}
