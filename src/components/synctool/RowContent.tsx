@@ -1,7 +1,7 @@
 import { ClockPlusIcon, Music2Icon, SquarePenIcon } from "lucide-react";
-import { Time } from "../../utils/Time";
 import { type LyricLine } from "../../utils/Lyric-Utils";
 import { ClockMinusIcon } from "../../icons/CustomIcons";
+import { TimeUtils } from "../../utils/TimeUtils";
 
 
 
@@ -53,29 +53,29 @@ const styles = {
 export default function RowContent(props: Props) {
 
     const addTMS = () => {
-        props.updateLyricArr(prev => prev.map(ly => ly.id === props.lyric.id ? { ...ly, tms: props.currentTime, sync: true } : ly));
+        props.updateLyricArr(prev => prev.map(ly => ly.id === props.lyric.id ? { ...ly, tms: props.currentTime, sync: true, latest: true } : { ...ly, latest: false }));
     }
     const removeTMS = () => {
-        props.updateLyricArr(prev => prev.map(ly => ly.id === props.lyric.id ? { ...ly, tms: 0, sync: false } : ly));
+        props.updateLyricArr(prev => prev.map(ly => ly.id === props.lyric.id ? { ...ly, tms: 0, sync: false, latest: true } : { ...ly, latest: false }));
     }
 
     return (
         <>
-            <div className={styles.timeCol}>
-                <span >[{Time.toFullTMS(props.lyric.tms)}]</span>
+            <div className={`${styles.timeCol}`}>
+                <span >[{TimeUtils.toFullTMS(props.lyric.tms)}]</span>
             </div>
             <div className={styles.lyricCol}>
                 <span className="p-2.5">{props.lyric.text === " " ? <Music2Icon width={18} strokeWidth={3}></Music2Icon> : props.lyric.text}</span>
             </div>
             <div className={styles.controlsCol}>
                 <button onClick={props.openEdit}
-                    id={props.lyric.id} className={`${styles.buttons} ${props.lyric.edit && styles.disabled}`}>
+                    id={props.lyric.id} className={`${styles.buttons}`}>
                     <SquarePenIcon className={styles.svg} />
                 </button>
-                <button id={props.lyric.id} className={`${styles.buttons} ${props.lyric.edit && styles.disabled}`} onClick={removeTMS}>
+                <button id={props.lyric.id} className={`${styles.buttons} `} onClick={removeTMS}>
                     <ClockMinusIcon className={styles.svg} />
                 </button>
-                <button id={props.lyric.id} className={`${styles.buttons} ${props.lyric.edit && styles.disabled}`} onClick={addTMS} >
+                <button id={props.lyric.id} className={`${styles.buttons} `} onClick={addTMS} >
                     <ClockPlusIcon className={styles.svg} />
                 </button>
             </div>

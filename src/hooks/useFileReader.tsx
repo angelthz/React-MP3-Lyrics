@@ -13,6 +13,4 @@ export enum ReadAs {
     TEXT = 3
 }
 
-export default function useFileReader(file: File, readAs: ReadAs) {
 
-};

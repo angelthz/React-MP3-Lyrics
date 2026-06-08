@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { logger } from "../utils/Logger";
 
 interface UseKeyboardShortcutArgs {
     key: string
@@ -7,7 +8,7 @@ interface UseKeyboardShortcutArgs {
 
 export function useKeyboard({ key, onKeyPressed }: UseKeyboardShortcutArgs) {
     useEffect(() => {
-        console.debug("Mounting Keyboard")
+        logger.log("Mounting Keyboard")
         const keyDownHandler = (e: globalThis.KeyboardEvent) => {
             if (e.key === key) {
                 e.preventDefault();

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type RefObject } from "react";
+import { logger } from "../utils/Logger";
 
 
 export interface PlayerState {
@@ -101,7 +102,7 @@ export default function useAudioPlayer(src: string) {
         audio.addEventListener("ended", handleEnd);
 
         return () => {
-            console.debug("unmount player");
+            logger.log("unmount player");
             audio.pause();
             audio.currentTime = 0;
             audio.removeEventListener("loadedmetadata", handleLoaded);

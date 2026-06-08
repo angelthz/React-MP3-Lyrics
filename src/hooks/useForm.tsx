@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { getCurrentFileContext } from "../context/FileUploaderContext";
 import type { TagsDTO } from "../utils/MP3Tags";
 import type { LyricDTO } from "./useFetchLyric";
+import { logger } from "../utils/Logger";
 
 // export interface useFormProps {
 //     fetchData: (track: TrackDTO) => Promise<LyricDTO | null>;
@@ -37,13 +38,13 @@ const useForm = (fetchData: (track: FormDTO) => Promise<LyricDTO | null>) => {
 
     const handleChange = (e: React.ChangeEvent) => {
         let target = e.target as HTMLInputElement;
-        console.debug(target.value)
+        logger.log(target.value)
         setFormData({ ...formData, [target.name]: target.value });
     };
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
-        console.debug("Data Request:", formData)
+        logger.log("Data Request:", formData)
         //call to use Fetch
         setIsloading(true);
         //fetch data

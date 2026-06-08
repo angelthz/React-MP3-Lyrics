@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { logger } from "../utils/Logger";
 
 export default function useGoTop<T>() {
     const [goTopVisible, setVisible] = useState(true);
@@ -13,11 +14,11 @@ export default function useGoTop<T>() {
         const callback = (entries: IntersectionObserverEntry[]) => {
             entries.forEach((entry: IntersectionObserverEntry) => {
                 if (entry.isIntersecting) {
-                    console.debug("goTop Hook: ", entry)
+                    logger.log("goTop Hook: ", entry)
                     setVisible(true);
                 }
                 else {
-                    console.debug("goTop Hook: hidding", entry)
+                    logger.log("goTop Hook: hidding", entry)
                     setVisible(false);
                 }
 
@@ -34,6 +35,9 @@ export default function useGoTop<T>() {
         };
     }, []);
 
+    const goTopHandler = () => {
+        (goTopRef.current as Element).scrollIntoView();
+    };
 
     return {
         goTopVisible,

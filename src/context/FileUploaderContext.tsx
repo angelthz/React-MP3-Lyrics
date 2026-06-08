@@ -1,5 +1,6 @@
 import { createContext, useContext, useState } from "react";
 import { MP3Tags } from "../utils/MP3Tags";
+import { logger } from "../utils/Logger";
 
 interface CurrentFile {
     currentFile: MP3Tags | null;
@@ -31,7 +32,7 @@ const getCurrentFileContext = () => {
         if (!obj) { throw new Error("useGetComplexObject must be used within a Provider") };
         return obj;
     } catch (err) {
-        console.error(err);
+        logger.error(err);
         return {
             currentFile: null,
             updateCurrentFile: () => { }

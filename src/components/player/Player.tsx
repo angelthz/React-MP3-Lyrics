@@ -3,8 +3,9 @@ import { type PlayerControls } from "../../hooks/useAudioPlayer";
 
 import ControlButton from "./ControlButton";
 import PlayerButton from "./PlayButton";
-import { Time } from "../../utils/Time";
+
 import type { TagsDTO } from "../../utils/MP3Tags";
+import { TimeUtils } from "../../utils/TimeUtils";
 
 
 interface Props {
@@ -37,7 +38,7 @@ export default function Player(props: Props) {
                 </div>
             </div>
             <div className="player-progress w-[90%] mx-auto my-2 py-2 relative font-semibold select-none">
-                <span className="current-time absolute start-0 -bottom-6">{Time.toShortTMS(props.time)}</span>
+                <span className="current-time absolute start-0 -bottom-6">{TimeUtils.toShortTMS(props.time)}</span>
                 <input
                     tabIndex={-1}
                     onChange={props.handleProgress}
@@ -52,7 +53,7 @@ export default function Player(props: Props) {
                         w-full h-[3px] mx-auto
                         rounded-lg appearance-none cursor-pointer
                 " />
-                <span className="elapsed-time absolute end-0 -bottom-6">{Time.toShortTMS(props.duration)}</span>
+                <span className="elapsed-time absolute end-0 -bottom-6">{TimeUtils.toShortTMS(props.duration)}</span>
             </div>
             <div className="player-controls flex justify-around my-3">
                 <div className="left-controls flex justify-center place-items-center">

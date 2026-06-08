@@ -11,6 +11,7 @@ import { useState } from "react";
 import Button from "../controls/Button";
 import ToolTips from "../controls/ToolTips";
 import MusicGenres from "../../data/Music-Genres.json";
+import { logger } from "../../utils/Logger";
 
 
 
@@ -46,7 +47,7 @@ export default function TrackForm(props: Props) {
             props.updateLyric("Lyrics Not Found")
 
 
-        console.debug("request response: ", res)
+        logger.log("request response: ", res)
     };
 
     const changeForm = (e: React.ChangeEvent) => {
@@ -57,7 +58,7 @@ export default function TrackForm(props: Props) {
     return (
         <>
             <div className="w-[90%] mx-auto flex justify-end">
-                <InputToggle changeHandler={handleToggle} id="full-form" name="full-form-toggle" text="Edit All Tags"></InputToggle>
+                <InputToggle changeHandler={handleToggle} id="full-form" name="full-form-toggle" text="Advanced Editor"></InputToggle>
             </div>
             <form onSubmit={handleSubmit} className="transition-[height] duration-200">
                 <InputText name="title" id="track-name" label="Title" placeHolder="Name" required={true} value={props.tags.title} icon={MusicIcon} handleChange={changeForm}></InputText>

@@ -1,4 +1,5 @@
-import { Time } from "./Time";
+import { TimeUtils } from "./TimeUtils";
+
 
 export interface LyricLine {
     id: string;
@@ -6,6 +7,9 @@ export interface LyricLine {
     text: string;
     sync: boolean;
     edit: boolean;
+    up: number;
+    down: number;
+    latest: boolean;
 }
 
 export const LyricUtils = {
@@ -23,10 +27,13 @@ export const LyricUtils = {
 
                 result.push({
                     id,
-                    tms: Time.parse(timestamp),
+                    tms: TimeUtils.parse(timestamp),
                     text: extractedText === "" ? " " : extractedText,
                     sync: true,
-                    edit: false
+                    edit: false,
+                    up: 0,
+                    down: 0,
+                    latest: false
                 });
             }
             else {
@@ -35,7 +42,10 @@ export const LyricUtils = {
                     tms: 0,
                     text: line === "" ? " " : line,
                     sync: false,
-                    edit: false
+                    edit: false,
+                    up: 0,
+                    down: 0,
+                    latest: false
                 })
             }
         })

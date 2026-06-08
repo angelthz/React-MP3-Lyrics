@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { LyricLine } from "../../utils/Lyric-Utils";
 import { Music2Icon } from "lucide-react";
+import { logger } from "../../utils/Logger";
 
 
 interface Props {
@@ -24,7 +25,7 @@ function LyricLi({ lyric, handleScroll, activeId, rowId }: LyricLiProps) {
     useEffect(() => {
         let row = rowRef.current! as HTMLElement;
         if (activeId === rowId) {
-            console.debug("active: ", lyric.text, activeId, rowId)
+            logger.log("active: ", lyric.text, activeId, rowId)
             setIsActive(true);
             handleScroll(row.offsetTop, row.offsetHeight);
         }
@@ -52,7 +53,7 @@ export default function LyricTest({ lyricsArr, currentTime }: Props) {
         let cur = currentTime;
         let res = lyricsArr.find(lyric => (Math.round(lyric.tms) == Math.round(cur)));
         if (res) {
-            console.debug("find at:  ", res.tms, cur)
+            logger.log("find at:  ", res.tms, cur)
             setActiveLyric(res.id);
         }
     }, [currentTime]);

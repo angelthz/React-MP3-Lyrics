@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { logger } from "../utils/Logger";
 
 export enum ReadAs {
     ARRAY_BUFFER = 1,
@@ -15,7 +16,7 @@ const useFileUpload = (type: ReadAs) => {
     const fr = new FileReader();
 
     const readEnd = () => {
-        console.debug("Read End: ");
+        logger.log("Read End: ");
         setFileData(fr.result);
     };
 

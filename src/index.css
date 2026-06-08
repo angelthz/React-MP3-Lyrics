@@ -10,8 +10,9 @@
   --animate-inner-pulse: inner-pulse 0.3s ease-in-out;
   --animate-fade-in: fade-in 0.4s cubic-bezier(0.165, 0.84, 0.44, 1) forwards;
   --animate-fade-out: fade-out 0.4s cubic-bezier(0.165, 0.84, 0.44, 1) forwards;
-  --animate-simple-fade: simple-fade 0.5s cubic-bezier(0.165, 0.84, 0.44, 1) forwards;
-  --animate-fade-left: fade-left 0.3s cubic-bezier(0.165, 0.84, 0.44, 1) forwards;
+  /* --animate-simple-fade: simple-fade 0.5s cubic-bezier(0.165, 0.84, 0.44, 1) forwards; */
+  --animate-simple-fade: simple-fade 0.2s ease-in-out;
+  --animate-fade-left: fade-left 0.2s cubic-bezier(0.165, 0.84, 0.44, 1) forwards;
   /*  */
   --color-woodsmoke-50: #f6f6f6;
   --color-woodsmoke-100: #e7e7e7;
@@ -77,6 +78,8 @@
   /* CUSTOM SHADOWS */
   --shadow-circle-md: 0px 1px 8px 4px rgba(0, 0, 0, 0.25);
 }
+
+
 
 /* MARK: PROGRESS INPUT */
 /* Thumb: webkit (chrome) browsers */
@@ -283,4 +286,8 @@ html {
 
 .no-transitions * {
   transition: none;
+}
+
+@view-transition {
+  navigation: auto;
 }

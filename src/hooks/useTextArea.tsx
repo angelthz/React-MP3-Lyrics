@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { logger } from "../utils/Logger";
 
 
 interface TextAreaState {
@@ -20,7 +21,7 @@ export default function useTextArea(initValue: string, grow: boolean, min = 5, m
         rows: min,
     });
 
-    console.debug("val: ", value, initValue)
+    logger.log("val: ", value, initValue)
 
     const updateAutoGrow = (grow: boolean) => setAutoGrow(grow);
 

@@ -4,6 +4,7 @@ import { MP3Tags } from "../../utils/MP3Tags";
 import { getCurrentFileContext } from "../../context/FileUploaderContext";
 import useFileUpload, { ReadAs } from "../../hooks/useFileUpload";
 import useGoTop from "../../hooks/useGoTop";
+import { logger } from "../../utils/Logger";
 
 
 const styles = {
@@ -40,19 +41,19 @@ export default function FileUploaderSection() {
 
     const handleDragEnter = (event: React.DragEvent) => {
         event.preventDefault()
-        console.log(event.type)
+        logger.log(event.type)
         updateDrag(true);
     };
     const handleDragExit = (event: React.DragEvent) => {
         event.preventDefault()
-        console.log(event.type)
+        logger.log(event.type)
         updateDrag(false);
     };
 
     useEffect(() => {
         if (fileData) {
             const mp3 = new MP3Tags(fileData);
-            console.debug(mp3);
+            logger.log(mp3);
             updateCurrentFile(mp3);
         }
     }, [fileData]);

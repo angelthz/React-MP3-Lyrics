@@ -1,7 +1,9 @@
 import { ArrowDownIcon, ArrowUpIcon, MinusIcon, PlusIcon, SaveIcon, Trash2Icon, XIcon } from "lucide-react";
 import { type LyricLine } from "../../utils/Lyric-Utils";
-import { Time } from "../../utils/Time";
+
 import type React from "react";
+import { useState } from "react";
+import { TimeUtils } from "../../utils/TimeUtils";
 
 
 const styles = {
@@ -51,13 +53,15 @@ interface Props {
 }
 
 export default function RowMenu(props: Props) {
+
+
     return (
         <>
             <div className={styles.timeRow}>
                 <button className={styles.button} onClick={props.handleDecButton}>
                     <MinusIcon width={18} strokeWidth={2.5} className={styles.svg} />
                 </button>
-                <span>[{Time.toFullTMS(props.lyric.tms)}]</span>
+                <span>[{TimeUtils.toFullTMS(props.lyric.tms)}]</span>
                 <button className={styles.button} onClick={props.handleIncButton}>
                     <PlusIcon width={18} strokeWidth={2.5} className={styles.svg} />
                 </button>

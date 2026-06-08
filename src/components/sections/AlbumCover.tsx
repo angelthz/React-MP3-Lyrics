@@ -41,7 +41,7 @@ export default function AlbumCover(props: Props) {
     }, [currentFile]);
 
     useEffect(() => {
-        // console.debug(fileData)
+        // logger.debug(fileData)
         if (fileData?.toString().includes("data:image")) {
             let buffer = dataURLtoArrayBuffer(fileData as string);
             props.setData(buffer);

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Time } from "../../utils/Time";
+
 import Button from "../controls/Button";
 import { getCurrentFileContext } from "../../context/FileUploaderContext";
 import useAudioPlayer from "../../hooks/useAudioPlayer";
@@ -7,6 +7,8 @@ import Player from "../player/Player";
 import LyricTest from "./LyricsTest";
 import { LyricUtils, type LyricLine } from "../../utils/Lyric-Utils";
 import TableDiv from "./TableDiv";
+import { TimeUtils } from "../../utils/TimeUtils";
+import { logger } from "../../utils/Logger";
 
 
 interface Props {
@@ -46,7 +48,7 @@ export default function SyncTool({ lyricText, updateTextLyric, closeModal }: Pro
     const updateLyricTime = (id: string, tms: number, sync: boolean) => { setLyricsArr(prev => prev.map(item => item.id === id ? { ...item, start: tms, sync } : item)) };
 
     const saveChanges = () => {
-        let text = lyricsArr.map(lyric => `[${Time.toFullTMS(lyric.tms)}] ${lyric.text}`).join("\n");
+        let text = lyricsArr.map(lyric => `[${TimeUtils.toFullTMS(lyric.tms)}] ${lyric.text}`).join("\n");
         updateTextLyric(text);
         closeModal();
     };
@@ -70,7 +72,7 @@ export default function SyncTool({ lyricText, updateTextLyric, closeModal }: Pro
 
     //effects
     useEffect(() => {
-        console.debug("Mounting Key events");
+        logger.log("Mounting Key events");
         let isPressed = false;
 
         const handleKeyDown = (e: KeyboardEvent) => {
@@ -80,12 +82,12 @@ export default function SyncTool({ lyricText, updateTextLyric, closeModal }: Pro
             if ((e.key === "Enter" && playingRef.current) && !isPressed) {
                 e.preventDefault();
                 isPressed = true;
-                console.debug("Adding Timestamp", isPressed, e.key)
+                logger.log("Adding Timestamp", isPressed, e.key)
                 let cur = timeRef.current;
                 let pos = lyricsRef.current.findIndex(ly => !ly.sync);
                 if (pos >= 0) {
-                    console.debug("Add Sync: ", lyricsRef.current[pos])
-                    setLyricsArr(lyricsRef.current.map((ly, idx) => idx === pos ? { ...ly, tms: cur, sync: true, id: LyricUtils.genId() } : { ...ly, id: LyricUtils.genId() }))
+                    logger.log("Add Sync: ", lyricsRef.current[pos])
+                    setLyricsArr(lyricsRef.current.map((ly, idx) => idx === pos ? { ...ly, tms: cur, sync: true, id: LyricUtils.genId(), latest: true } : { ...ly, id: LyricUtils.genId(), latest: false }))
                 }
             }
 
@@ -96,12 +98,12 @@ export default function SyncTool({ lyricText, updateTextLyric, closeModal }: Pro
             if ((e.key === "Backspace" && playingRef.current) && !isPressed) {
                 e.preventDefault();
                 isPressed = true;
-                console.debug("Deleting Timestamp", isPressed)
+                logger.log("Deleting Timestamp", isPressed)
                 let pos = lyricsRef.current.findLastIndex(ly => ly.sync)
 
                 if (pos >= 0) {
-                    console.debug("Delete Sync: ", lyricsRef.current[pos])
-                    setLyricsArr(lyricsRef.current.map((ly, idx) => idx === pos ? { ...ly, tms: 0, sync: false, id: LyricUtils.genId() } : { ...ly, id: LyricUtils.genId() }))
+                    logger.log("Delete Sync: ", lyricsRef.current[pos])
+                    setLyricsArr(lyricsRef.current.map((ly, idx) => idx === pos ? { ...ly, tms: 0, sync: false, id: LyricUtils.genId(), latest: true } : { ...ly, id: LyricUtils.genId(), latest: false }))
                 }
             }
 
@@ -111,7 +113,7 @@ export default function SyncTool({ lyricText, updateTextLyric, closeModal }: Pro
             if ((e.code === "Space" && playingRef.current) && !isPressed) {
                 e.preventDefault();
                 isPressed = true;
-                console.debug("Code: ", e.code, "Key: ", e.key)
+                logger.log("Code: ", e.code, "Key: ", e.key)
                 let lastSync = lyricsRef.current.findLastIndex(ly => ly.sync);
 
                 if (lastSync >= 0) {
@@ -121,9 +123,12 @@ export default function SyncTool({ lyricText, updateTextLyric, closeModal }: Pro
                         text: " ",
                         tms: timeRef.current,
                         sync: true,
-                        edit: false
+                        edit: false,
+                        up: 0,
+                        down: 0,
+                        latest: false
                     })
-                    console.debug(arr)
+                    logger.log(arr)
                     setLyricsArr(arr)
                 }
             }
@@ -134,7 +139,7 @@ export default function SyncTool({ lyricText, updateTextLyric, closeModal }: Pro
 
         const testKeyUp = (e: KeyboardEvent) => {
             isPressed = false;
-            console.debug("keydown enable")
+            logger.log("keydown enable")
         }
 
         document.addEventListener("keydown", handleKeyDown);
@@ -143,7 +148,7 @@ export default function SyncTool({ lyricText, updateTextLyric, closeModal }: Pro
         document.addEventListener("keyup", testKeyUp);
 
         return () => {
-            console.debug("Unmounting Key events");
+            logger.log("Unmounting Key events");
             document.removeEventListener("keydown", handleKeyDown);
             document.removeEventListener("keydown", handleDelete);
             document.removeEventListener("keydown", handleSpaceBar);
@@ -153,6 +158,7 @@ export default function SyncTool({ lyricText, updateTextLyric, closeModal }: Pro
 
     useEffect(() => {
         setLyricsArr(LyricUtils.spliteLyric(lyricText).map(ly => ({ ...ly, sync: false })));
+        // setLyricsArr(LyricUtils.spliteLyric(lyricText));
     }, [lyricText]);
 
 
@@ -187,6 +193,7 @@ export default function SyncTool({ lyricText, updateTextLyric, closeModal }: Pro
                     lyricsArr={lyricsArr}
                     updateLyricArr={setLyricsArr}
                     currentTime={time}
+                    isPlaying={playing}
                 ></TableDiv>
 
             }

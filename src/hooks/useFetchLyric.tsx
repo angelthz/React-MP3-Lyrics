@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { logger } from "../utils/Logger";
 
 export interface LyricDTO {
     albumName: string;
@@ -34,7 +35,7 @@ export default function useFetchLyric(fetchFun: FetchFunction): UseFetchLyric {
     const fetchLyrics = async (params: FormDTO): Promise<LyricDTO | null> => {
         try {
             setIsloading(true);
-            console.debug("Data Request:", params)
+            logger.log("Data Request:", params)
             //call to use Fetch
             //fetch data
             let res = await fetchFun(params);

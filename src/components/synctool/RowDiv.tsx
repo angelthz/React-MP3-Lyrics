@@ -2,6 +2,9 @@ import { LyricUtils, type LyricLine } from "../../utils/Lyric-Utils";
 import { useEffect, useRef, useState } from "react";
 import RowMenu from "./RowMenu";
 import RowContent from "./RowContent";
+import { logger } from "../../utils/Logger";
+
+
 
 interface Props {
     lyric: LyricLine;
@@ -38,35 +41,40 @@ const styles = {
     activeRow: `
         bg-main-400 dark:bg-main-600
         text-main-light-400 dark:text-main-light-400
+    `,
+    disabled: `
+        opacity-50 pointer-events-none cursor-none
     `
 };
 
 
 export default function RowDiv(props: Props) {
     const rowRef = useRef<HTMLDivElement>(null);
-    const [rowLyric, setRowLyric] = useState(props.lyric);
+    const [rowLyric, setRowLyric] = useState<LyricLine>(props.lyric);
 
-    useEffect(() => {
+
+
+
+    const scrollToRow = () => {
         let row = rowRef.current! as HTMLElement;
-        if (props.lyric.sync)
-            props.handleScroll(row.offsetTop, row.offsetHeight);
-
-    }, [props.lyric.sync]);
-
-    useEffect(() => {
-        setRowLyric(props.lyric);
-    }, [props.lyric])
+        // logger.log("scroll by: ", rowLyric.id + " " + rowLyric.text)
+        props.handleScroll(row.offsetTop, row.offsetHeight);
+    }
 
     const openEditMode = () => {
+        // props.updateIsEdit(true);
+        scrollToRow();
+        // (rowRef.current as HTMLElement).scrollIntoView();
         props.updateLyricArr(prev => prev.map(ly => ly.id === props.lyric.id ? { ...ly, edit: true } : { ...ly, edit: false }));
     }
     const closeEditMode = () => {
+        props.updateIsEdit(false);
         props.updateLyricArr(prev => prev.map(ly => ly.id === props.lyric.id ? { ...ly, edit: false } : ly));
     }
 
     const handleInput = (e: React.ChangeEvent) => {
         let value = (e.target as HTMLInputElement).value;
-        console.debug(value)
+        logger.log(value)
         setRowLyric({ ...rowLyric, text: value });
     }
 
@@ -84,31 +92,69 @@ export default function RowDiv(props: Props) {
     }
 
     const addRowUp = () => {
-        props.updateLyricArr(prev => {
-            let idx = prev.findIndex(ly => ly.id === rowLyric.id);
-            let temp = [...prev];
-            prev[idx].edit = true;
-            temp.splice(idx, 0, { id: LyricUtils.genId(), text: " ", sync: false, tms: rowLyric.tms - 1, edit: false, })
-            return temp;
-        })
+        scrollToRow();
+        if (rowLyric.down < 1) {
+            props.updateLyricArr(prev => {
+                let idx = prev.findIndex(ly => ly.id === rowLyric.id);
+                return [
+                    ...prev.slice(0, idx),
+                    { id: LyricUtils.genId(), text: " ", sync: false, tms: rowLyric.tms, edit: false, up: 0, down: 0, latest: false },
+                    ...prev.slice(idx)
+                ]
+            });
+        }
+
     }
 
     const addRowDown = () => {
-        props.updateLyricArr(prev => {
-            let idx = prev.findIndex(ly => ly.id === rowLyric.id);
-            let temp = [...prev];
-            temp.splice(idx + 1, 0, { id: LyricUtils.genId(), text: " ", sync: false, tms: rowLyric.tms + 1, edit: false, })
-            return temp;
-        })
+        scrollToRow();
+        // setIsNew(true);
+        if (rowLyric.down < 1) {
+
+            props.updateLyricArr(prev => {
+                let idx = prev.findIndex(ly => ly.id === rowLyric.id);
+                let temp = [...prev];
+                // temp[idx] = { ...temp[idx], down: 1 }
+                temp.splice(idx + 1, 0, { id: LyricUtils.genId(), text: " ", sync: false, tms: rowLyric.tms, edit: false, up: 0, down: 0, latest: false })
+                return temp;
+            })
+        }
+
     }
 
     const deleteRow = () => {
+        // setIsNew(true);
         props.updateLyricArr(prev => prev.filter(ly => ly.id !== rowLyric.id));
     }
 
+
+
+
+    useEffect(() => {
+        logger.log("scroll by: ", rowLyric.id + " " + rowLyric.text)
+        if (props.lyric.latest)
+            scrollToRow();
+    }, [props.lyric.latest]);
+
+    // useEffect(() => {
+    //     // if (props.lyric.edit)
+    //     if (props.lyric.edit)
+    //         scrollToRow();
+    // }, [props.lyric.edit])
+    // useEffect(() => {
+    //     console.log("row first render")
+    // }, [])
+
+    useEffect(() => {
+        setRowLyric(props.lyric);
+
+    }, [props.lyric])
+
+
+
     return (
         <>
-            <div ref={rowRef} className={`${styles.rowContainer} ${props.lyric.sync && styles.activeRow}`}>
+            <div ref={rowRef} className={`${styles.rowContainer} ${props.lyric.sync && styles.activeRow} `}>
                 {
                     props.lyric.edit ?
                         <RowMenu
@@ -121,6 +167,7 @@ export default function RowDiv(props: Props) {
                             handleIncButton={incTime}
                             handleDeleteButton={deleteRow}
                             handleSaveButton={saveChanges}
+
                         ></RowMenu> :
                         <RowContent
                             lyric={props.lyric}

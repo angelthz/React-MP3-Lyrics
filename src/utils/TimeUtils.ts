@@ -1,4 +1,4 @@
-export class Time {
+export class TimeUtils {
     //convert seconds to individual unit
     public static toMins(time: number) {
         return Math.floor((time / 60));
@@ -14,15 +14,15 @@ export class Time {
 
     //format a time in secs to prefix zero notation
     public static formatMM(time: number) {
-        return Time.toMins(time) < 10 ? `0${Time.toMins(time)}` : `${Time.toMins(time)}`;
+        return TimeUtils.toMins(time) < 10 ? `0${TimeUtils.toMins(time)}` : `${TimeUtils.toMins(time)}`;
     }
 
     public static formatSS(time: number) {
-        return Time.toSecs(time) < 10 ? `0${Time.toSecs(time)}` : `${Time.toSecs(time)}`;
+        return TimeUtils.toSecs(time) < 10 ? `0${TimeUtils.toSecs(time)}` : `${TimeUtils.toSecs(time)}`;
     }
 
     public static formatCC(time: number) {
-        return Time.toCens(time) === 0 ? "00" : Time.toCens(time).toFixed(2).replaceAll(/0|\./g, "");
+        return TimeUtils.toCens(time) === 0 ? "00" : TimeUtils.toCens(time).toFixed(2).replaceAll(/0|\./g, "");
     }
 
     private static isValidTMS(tms: string) {
@@ -38,7 +38,7 @@ export class Time {
       * @returns 
     */
     public static toFullTMS(time: number) {
-        return `${Time.formatMM(time)}:${Time.formatSS(time)}.${Time.formatCC(time)}`;
+        return `${TimeUtils.formatMM(time)}:${TimeUtils.formatSS(time)}.${TimeUtils.formatCC(time)}`;
     }
 
     /**
@@ -47,7 +47,7 @@ export class Time {
       * @returns 
     */
     public static toShortTMS(time: number) {
-        return `${Time.formatMM(time)}:${Time.formatSS(time)}`;
+        return `${TimeUtils.formatMM(time)}:${TimeUtils.formatSS(time)}`;
     }
 
     /**
@@ -56,9 +56,9 @@ export class Time {
       * @returns number
     */
     public static parseMM(tms: string) {
-        if (Time.isValidTMS(tms)) {
-            let secs = Time.parse(tms);
-            return Time.toMins(secs);
+        if (TimeUtils.isValidTMS(tms)) {
+            let secs = TimeUtils.parse(tms);
+            return TimeUtils.toMins(secs);
         }
         else
             return -1;
@@ -69,9 +69,9 @@ export class Time {
      * @returns number
      */
     public static parseSS(tms: string) {
-        if (Time.isValidTMS(tms)) {
-            let secs = Time.parse(tms);
-            return Time.toSecs(secs);
+        if (TimeUtils.isValidTMS(tms)) {
+            let secs = TimeUtils.parse(tms);
+            return TimeUtils.toSecs(secs);
         }
         else
             return -1;
@@ -83,9 +83,9 @@ export class Time {
      * @returns number
      */
     public static parseCC(tms: string) {
-        if (Time.isValidTMS(tms)) {
-            let secs = Time.parse(tms);
-            return Time.toCens(secs);
+        if (TimeUtils.isValidTMS(tms)) {
+            let secs = TimeUtils.parse(tms);
+            return TimeUtils.toCens(secs);
         }
         else
             return -1;
@@ -104,3 +104,5 @@ export class Time {
         return (mm ? mm * 60 : 0) + (ss ? ss : 0) + (cc ? (cc > 100 ? cc / 1000 : cc / 100) : 0);
     }
 }
+
+

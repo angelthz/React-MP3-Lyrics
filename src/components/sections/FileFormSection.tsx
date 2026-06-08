@@ -9,7 +9,9 @@ import Modal from "../modal/Modal";
 import useModal from "../../hooks/useModal";
 import Button from "../controls/Button";
 import type { TagsDTO } from "../../utils/MP3Tags";
-import { Time } from "../../utils/Time";
+import { TimeUtils } from "../../utils/TimeUtils";
+import { logger } from "../../utils/Logger";
+
 
 
 interface Lyrics {
@@ -82,10 +84,10 @@ export default function FileFormSection() {
         // //if file has lyrics init the form with them
         if (currentFile) {
             if (currentFile.getSyncLyrics().data)
-                setLyric(currentFile.getSyncLyrics().data.map(ly => `[${Time.toFullTMS(ly.time / 1000)}] ${ly.line}`).join("\n"))
+                setLyric(currentFile.getSyncLyrics().data.map(ly => `[${TimeUtils.toFullTMS(ly.time / 1000)}] ${ly.line}`).join("\n"))
             else if (currentFile.getPlainLyrics().text)
                 setLyric(currentFile.getPlainLyrics().text)
-            console.debug("tags: ", currentFile.getTrackInfo())
+            logger.log("tags: ", currentFile.getTrackInfo())
             setTags(currentFile.getTrackInfo());
         }
         sectionRef.current?.scrollIntoView()
