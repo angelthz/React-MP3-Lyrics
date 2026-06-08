@@ -66,7 +66,7 @@ export default function FileUploaderSection() {
     return (
         <section className="w-full h-[calc(100vh-6rem)] flex flex-col justify-center place-items-center p-6">
             <h1 ref={titleRef} className="text-5xl font-semibold my-4">MP3 Tags & Lyrics Editor</h1>
-            <p className="my-4 font-medium">A simple tool to edit all tags from mp3 files and fetch Synced Lyrics.</p>
+            <p className="my-4 font-medium">A user-friendly tool to edit tags, fetch synced lyrics, or modify the lyrics of your MP3 files.</p>
 
             <label
                 ref={goTopRef}

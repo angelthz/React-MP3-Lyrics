@@ -9,12 +9,12 @@ import { Link } from "@tanstack/react-router";
 
 const styles = {
     link: `
-        text-main-600 hover:text-main-400 
-        dark:text-main-400 dark:hover:text-main-500
+         dark:hover:text-main-400 
+         hover:text-main-500
         font-semibold
-        underline underline-offset-4
-        decoration-2  decoration-[#333]
         transition-colors duration-300 ease-in-out
+        decoration-2 underline-offset-2
+        hover:underline
     `,
     goTopButton: `
         fixed z-10 bottom-10 right-6
@@ -61,33 +61,33 @@ export default function HelpPage() {
                 <section className="px-8" id="table-of-contents" ref={goTopRef} >
                     <h2 className="text-3xl font-bold my-4">Table of Contents</h2>
                     <ol className="pl-8 my-4 list-decimal">
-                        <li>Upload Your File</li>
+                        <li><Link className={styles.link} to="#upload-your-files">Upload Your File</Link></li>
                         <li className="">
-                            <Link to="#tag-editor">Tag Editor (Metadata)</Link>
+                            <Link className={styles.link} to="#tag-editor">Tag Editor (Metadata)</Link>
                             <ol className="pl-4">
-                                <li><Link to="#basic-fields">2.1 Basic Fields</Link></li>
-                                <li><Link to="#advanced-fields">2.2 Advanced Fields</Link></li>
-                                <li><Link to="#cover-art">2.3 Cover Art</Link></li>
+                                <li><Link className={styles.link} to="#basic-fields">2.1 Basic Fields</Link></li>
+                                <li><Link className={styles.link} to="#advanced-fields">2.2 Advanced Fields</Link></li>
+                                <li><Link className={styles.link} to="#cover-art">2.3 Cover Art</Link></li>
                             </ol>
                         </li>
-                        <li><Link to="lyric-search">Lyric Search</Link></li>
+                        <li><Link className={styles.link} to="#lyric-search">Lyric Search</Link></li>
                         <li className="">
-                            <Link to="#sync-tool">Synchronization Tool</Link>
+                            <Link className={styles.link} to="#sync-tool">Synchronization Tool</Link>
                             <ol className="pl-4">
-                                <li><Link to="#keyboard-controls">4.1 Keyboard Controls</Link></li>
-                                <li><Link to="#row-controls">4.2 Row Controls</Link></li>
-                                <li><Link to="#row-editor">4.3 Modal Controls</Link></li>
-                                <li><Link to="#modal-controls">4.4 Modal Controls</Link></li>
-                                <li><Link to="#test-mode">4.5 Test Mode</Link></li>
+                                <li><Link className={styles.link} to="#keyboard-controls">4.1 Keyboard Controls</Link></li>
+                                <li><Link className={styles.link} to="#row-controls">4.2 Row Controls</Link></li>
+                                <li><Link className={styles.link} to="#row-editor">4.3 Modal Controls</Link></li>
+                                <li><Link className={styles.link} to="#modal-controls">4.4 Modal Controls</Link></li>
+                                <li><Link className={styles.link} to="#test-mode">4.5 Test Mode</Link></li>
                             </ol>
                         </li>
-                        <li><Link to="#save-and-download">Save and Download</Link></li>
+                        <li><Link className={styles.link} to="#save-and-download">Save and Download</Link></li>
                     </ol>
                     <hr className="my-4 bg-light-border dark:bg-dark-border h-[2px] border-0" />
                 </section>
 
                 <section className="px-8 my-4">
-                    <h2 className="text-3xl font-bold my-4">1. Upload Your File</h2>
+                    <h2 className="text-3xl font-bold my-4" id="upload-your-files">1. Upload Your File</h2>
                     <FigureCaption src="im-1.png" alt="Imagen uno" caption="File Uploader."></FigureCaption>
                     <p className="my-2">To start, click on the <strong>"Upload file"</strong> box or drag your song directly into it.</p>
                     <blockquote className="mb-4 py-4 pt-[1px] pl-[12px] pb-[1px] pr-[12px] border-l-2 border-main-600 bg-light-border/50 dark:bg-dark-border/50">
@@ -95,6 +95,7 @@ export default function HelpPage() {
                     </blockquote>
                     <hr className="my-4 bg-light-border dark:bg-dark-border h-[2px] border-0" />
                 </section>
+
                 <section className="px-8 my-4">
                     <h2 id="tag-editor" className="text-3xl font-bold my-4">2. Tag Editor (Metadata)</h2>
                     <p className="my-2">Once the file is uploaded, you can view and edit its metadata. Any changes you make in the form will be automatically applied when downloading the final file.</p>
@@ -127,7 +128,7 @@ export default function HelpPage() {
                 </section>
 
                 <section className="px-8 my-4">
-                    <h2 id="lyric-searc" className="text-3xl font-bold my-4">3. Lyric Search</h2>
+                    <h2 id="lyric-search" className="text-3xl font-bold my-4">3. Lyric Search</h2>
                     <FigureCaption src="im-6.png" alt="Imagen uno" caption="File Uploader."></FigureCaption>
 
                     <p className="my-2">To get the best results, ensure the <em>Title</em>, <em>Artist</em>, and <em>Album</em> fields are spelled correctly.
@@ -219,8 +220,8 @@ export default function HelpPage() {
                     <FigureCaption src="im-21.gif" alt="Imagen uno" caption="File Uploader."></FigureCaption>
 
                     <h3 id="modal-controls" className="text-2xl font-bold">Modal Controls</h3>
-                    <p className="my-2">Modal Buttons</p>
-
+                    {/* <p className="my-2">Modal Buttons</p> */}
+                    <br />
                     <h4 className="text-xl font-bold">Close Sync Tool</h4>
                     <FigureCaption src="im-27.gif" alt="Imagen uno" caption="File Uploader."></FigureCaption>
                     <p className="my-2">Click on the <strong>"Close"</strong> button (up to right ) to close the Sync Tool dialog, <strong>any changes you've made will be discarded.</strong></p>
