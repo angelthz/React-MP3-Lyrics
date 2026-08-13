@@ -4,7 +4,7 @@ import type { FormDTO } from "../hooks/useForm";
 
 export async function fetchFromLrcLib(track: FormDTO): Promise<LyricDTO | null> {
     try {
-        let requestURL = new URL("https://lrclib.net//api/get");
+        let requestURL = new URL("https://lrclib.net/api/get");
         requestURL.searchParams.append("track_name", track.title);
         requestURL.searchParams.append("artist_name", track.artist);
         requestURL.searchParams.append("album_name", track.album);
@@ -35,7 +35,7 @@ export async function fetchFromLrcLib(track: FormDTO): Promise<LyricDTO | null> 
 
 export async function fetchFromMusixMatch(track: FormDTO): Promise<LyricDTO | null> {
     try {
-        let requestURL = new URL("https://lrclib.net//api/get");
+        let requestURL = new URL("https://lrclib.net/api/get");
         requestURL.searchParams.append("track_name", track.title);
         requestURL.searchParams.append("artist_name", track.artist);
         requestURL.searchParams.append("album_name", track.album);
